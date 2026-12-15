@@ -328,6 +328,37 @@
   .why-item h4 i{font-style:normal;color:var(--gold);font-size:12px;letter-spacing:.2em;margin-right:10px;vertical-align:2px;}
   .why-item p{font-size:13.5px;color:var(--ink-2);line-height:2;}
   @media (max-width:720px){ .why{grid-template-columns:1fr;} }
+
+  /* ===== 分镜滚动条 ===== */
+  .sb-group{margin-bottom:clamp(30px,4.6vh,54px);}
+  .sb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px;}
+  .sb-top h3{font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);font-weight:600;letter-spacing:.04em;line-height:1.5;}
+  .sb-top h3 i{font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.2em;margin-right:9px;vertical-align:2px;}
+  .sb-top p{font-size:12.5px;color:var(--muted);letter-spacing:.04em;line-height:1.9;margin-top:6px;max-width:62ch;}
+  .sb-ctrl{display:flex;gap:8px;flex:0 0 auto;}
+  .sb-btn{width:36px;height:36px;border:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;transition:.25s;font-size:12px;line-height:1;}
+  .sb-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);}
+  .sb-btn:disabled{opacity:.22;cursor:default;}
+  .sb-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;padding-bottom:2px;}
+  .sb-track::-webkit-scrollbar{display:none;}
+  .sb-track.drag{cursor:grabbing;scroll-snap-type:none;}
+  .sb-track:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);}
+  .sb-track.drag img{pointer-events:none;}
+  .sb-item{flex:0 0 auto;height:clamp(280px,46vh,430px);scroll-snap-align:start;position:relative;}
+  .sb-item img{height:100%;width:auto;max-width:none;display:block;background:var(--bg-3);}
+  .sb-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
+    background:linear-gradient(to top,rgba(6,6,7,.92),rgba(6,6,7,.55) 55%,transparent);
+    font-size:11.5px;color:var(--ink-2);letter-spacing:.04em;line-height:1.6;
+  }
+  .sb-cap b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ink);font-weight:600;letter-spacing:.06em;margin-bottom:2px;}
+  .sb-bar{height:1px;background:var(--line-soft);margin-top:16px;position:relative;}
+  .sb-bar i{position:absolute;left:0;top:0;height:1px;width:8%;background:var(--gold);display:block;transition:width .18s ease,left .18s ease;}
+  @media (max-width:720px){
+    .sb-item{height:min(58vw,320px);}
+    .sb-top{flex-direction:column;align-items:flex-start;gap:12px;}
+    .sb-cap{font-size:11px;padding:22px 10px 9px;}
+  }
   /* ===== 响应式 ===== */
   @media (max-width:1024px){
     .about{grid-template-columns:1fr;gap:28px;}
@@ -368,6 +399,8 @@
     </div>
     <div class="nav-links">
       <a href="#works">作品</a>
+      <a href="#storyboard">案例</a>
+      <a href="#ip">IP</a>
       <a href="#flow">方法</a>
       <a href="#data">数据</a>
       <a href="#path">经历</a>
@@ -596,10 +629,8 @@
     <!-- 作品 6：古镇遗秋 -->
     <article class="case flip rv">
       <div class="case-media">
-        <div class="frame main">
-          <img src="assets/gz_2.jpg" alt="《古镇遗秋》组图：柿红与瓦檐">
-        </div>
-        <div class="strip-3">
+        <div class="grid-4">
+          <div class="frame"><img src="assets/gz_2.jpg" alt="《古镇遗秋》组图：柿红与瓦檐"></div>
           <div class="frame"><img src="assets/gz_3.jpg" alt="《古镇遗秋》组图：灯笼长街"></div>
           <div class="frame"><img src="assets/gz_4.jpg" alt="《古镇遗秋》组图：飞檐瓦当"></div>
           <div class="frame"><img src="assets/gz_5.jpg" alt="《古镇遗秋》组图：彩绘门头"></div>
@@ -653,12 +684,128 @@
 
 <div class="wrap"><div class="rule"></div></div>
 
+
+<!-- ===== 分镜与概念图 ===== -->
+<section id="storyboard">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">02 / STORYBOARD</span>
+        <h2>案例设计</h2>
+      </div>
+      <div class="sec-note">横向拖拽 / 滑动查看<br>三个项目的关键帧与概念图</div>
+    </div>
+
+    <div class="sb-group" data-sb>
+      <div class="sb-top">
+        <div>
+          <h3><i>01</i>音乐MV故事设计</h3>
+          <p>同一个角色跨四个年龄，先用一张幼年定住比例和五官，再让鬃毛、体量和眼神逐帧长出来；最后一张全景交代世界观。</p>
+        </div>
+        <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
+      </div>
+      <div class="sb-track">
+        <figure class="sb-item"><img src="assets/sb_a1.jpg" alt="幼年狮子分镜"><figcaption class="sb-cap"><b>01 幼年</b>毛色浅、头身比最大</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_a2.jpg" alt="少年狮子分镜"><figcaption class="sb-cap"><b>02 少年</b>鬃毛初生，眉头开始皱</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_a3.jpg" alt="穿越荆棘分镜"><figcaption class="sb-cap"><b>03 越荆棘</b>刺丛与火星，画面压暗</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_a4.jpg" alt="爪下火种分镜"><figcaption class="sb-cap"><b>04 爪下火种</b>近景，光源放在两只前爪之间</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_a5.jpg" alt="成年狮子分镜"><figcaption class="sb-cap"><b>05 成年</b>鬃毛全长开，站姿收住</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_a6.jpg" alt="全景收尾分镜"><figcaption class="sb-cap"><b>06 全景</b>光带绕场，收尾镜头</figcaption></figure>
+      </div>
+      <div class="sb-bar"><i></i></div>
+    </div>
+
+    <div class="sb-group" data-sb>
+      <div class="sb-top">
+        <div>
+          <h3><i>02</i>水墨概念图 · 穹窿地貌（3 张）</h3>
+          <p>同一组外景地：山路、俩母山、县城夜景。先定山形与雾的层次，再定夜里的灯光密度，后面所有生成都拿这三张当参照。</p>
+        </div>
+        <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
+      </div>
+      <div class="sb-track">
+        <figure class="sb-item"><img src="assets/sb_b1.jpg" alt="山路与云海水墨概念图"><figcaption class="sb-cap"><b>01 山路</b>盘山路切进云海，定开场地形</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_b2.jpg" alt="俩母山水墨概念图"><figcaption class="sb-cap"><b>02 俩母山</b>双峰对峙，岩壁留白</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_b3.jpg" alt="威远县城夜景水墨概念图"><figcaption class="sb-cap"><b>03 县城夜色</b>斜拉桥与窗光，定冷暖比例</figcaption></figure>
+      </div>
+      <div class="sb-bar"><i></i></div>
+    </div>
+
+    <div class="sb-group" data-sb>
+      <div class="sb-top">
+        <div>
+          <h3><i>03</i>写实向短片 · 情绪两镜（2 帧）</h3>
+          <p>两个镜头撑一条情绪线：同一盘炒蛋，从凉掉到重新冒热气。人物光比和窗光方向两帧必须对得上，不然接不住。</p>
+        </div>
+        <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
+      </div>
+      <div class="sb-track">
+        <figure class="sb-item"><img src="assets/sb_c1.jpg" alt="冷盘落泪分镜"><figcaption class="sb-cap"><b>01 冷盘落泪</b>背光剪影，情绪最低点</figcaption></figure>
+        <figure class="sb-item"><img src="assets/sb_c2.jpg" alt="外婆递蛋分镜"><figcaption class="sb-cap"><b>02 外婆递蛋</b>逆光暖调，同一个盘子接回来</figcaption></figure>
+      </div>
+      <div class="sb-bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+
+<!-- ===== IP 设计 ===== -->
+<section id="ip">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">03 / IP DESIGN</span>
+        <h2>IP 设计</h2>
+      </div>
+      <div class="sec-note">一套配色、一种材质、一个人物<br>从造型推到一个能住人的世界</div>
+    </div>
+
+    <div class="sb-group" data-sb style="margin-bottom:clamp(18px,3vh,30px);">
+      <div class="sb-top">
+        <div>
+          <h3><i>01</i>角色造型（3 帧）</h3>
+          <p>先定三件事：薄荷绿到浅蓝的同一套色板、毛绒与毛圈的材质、圆头短身的头身比。先拿半身近景把发色过渡和刺绣细节说清楚，再用侧面、正面把体积和识别点补齐，任何角度都不跑形。</p>
+        </div>
+        <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
+      </div>
+      <div class="sb-track">
+        <figure class="sb-item"><img src="assets/ip_3.jpg" alt="IP 角色半身近景"><figcaption class="sb-cap"><b>01 半身近景</b>发色过渡与刺绣细节</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_1.jpg" alt="IP 角色侧面全身"><figcaption class="sb-cap"><b>02 侧面全身</b>毛绒斗篷，垂坠感定体积</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_2.jpg" alt="IP 角色正面全身"><figcaption class="sb-cap"><b>03 正面全身</b>星星与爱心贴布，正面识别点</figcaption></figure>
+      </div>
+      <div class="sb-bar"><i></i></div>
+    </div>
+
+    <div class="sb-group" data-sb>
+      <div class="sb-top">
+        <div>
+          <h3><i>02</i>意象与场景（5 帧）</h3>
+          <p>人物立住以后，用同一套色板和光感往外推世界：蝴蝶、雪夜的狗、院子里长出的水晶星和蘑菇。每张都单独成画，放进一条片子里也不打架。</p>
+        </div>
+        <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
+      </div>
+      <div class="sb-track">
+        <figure class="sb-item"><img src="assets/ip_4.jpg" alt="蝴蝶与花意象"><figcaption class="sb-cap"><b>04 蝶与花</b>低速快门感，背景拉成光带</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_6.jpg" alt="花与蝶特写"><figcaption class="sb-cap"><b>05 花与翅</b>冷暖对撞，饱和度压在花瓣上</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_5.jpg" alt="雪夜白犬"><figcaption class="sb-cap"><b>06 雪夜白犬</b>逆光过曝，只留轮廓和眼睛</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_7.jpg" alt="院子里的水晶星"><figcaption class="sb-cap"><b>07 水晶星</b>实景里塞一个不可能的东西</figcaption></figure>
+        <figure class="sb-item"><img src="assets/ip_8.jpg" alt="院子里长出蘑菇"><figcaption class="sb-cap"><b>08 蘑菇院子</b>把日常空间拍成童话的后院</figcaption></figure>
+      </div>
+      <div class="sb-bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
 <!-- ===== 工作流 ===== -->
 <section id="flow">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="sec-no">02 / METHOD</span>
+        <span class="sec-no">04 / METHOD</span>
         <h2>一条 AIGC 片子怎么落地</h2>
       </div>
       <div class="sec-note">六个需要人来判断的环节</div>
@@ -721,7 +868,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="sec-no">03 / NUMBERS</span>
+        <span class="sec-no">05 / NUMBERS</span>
         <h2>账号与数据</h2>
       </div>
       <div class="sec-note">个人账号独立运营（抖音 / 小红书 / 微博）<br>2025 至今，每周稳定更新 3–5 条</div>
@@ -745,7 +892,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="sec-no">04 / EXPERIENCE</span>
+        <span class="sec-no">06 / EXPERIENCE</span>
         <h2>经历</h2>
       </div>
       <div class="sec-note">实习 · 项目 · 学生工作</div>
@@ -798,7 +945,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="sec-no">05 / TOOLKIT</span>
+        <span class="sec-no">07 / TOOLKIT</span>
         <h2>工具与技能</h2>
       </div>
       <div class="sec-note">用得熟比列得多重要<br>下面都是我实际交付过片子的</div>
@@ -932,6 +1079,42 @@ document.querySelectorAll('.code').forEach(function(el){
   });
 });
 
+
+/* ===== 分镜横向滚动 ===== */
+document.querySelectorAll('[data-sb]').forEach(function(group){
+  var track = group.querySelector('.sb-track'),
+      bar = group.querySelector('.sb-bar i'),
+      prev = group.querySelector('[data-dir="-1"]'),
+      next = group.querySelector('[data-dir="1"]');
+  function sync(){
+    var max = track.scrollWidth - track.clientWidth;
+    var p = max > 8 ? track.scrollLeft / max : 1;
+    if(bar) bar.style.width = (10 + p*90) + '%';
+    track.classList.toggle('at-end', max > 8 ? track.scrollLeft > max - 10 : true);
+    if(prev) prev.disabled = track.scrollLeft < 6;
+    if(next) next.disabled = track.scrollLeft > max - 6;
+  }
+  function step(dir){ track.scrollBy({left: dir * track.clientWidth * 0.82, behavior:'smooth'}); }
+  if(prev) prev.addEventListener('click', function(){ step(-1); });
+  if(next) next.addEventListener('click', function(){ step(1); });
+  track.addEventListener('scroll', sync, {passive:true});
+  var down=false, sx=0, sl=0;
+  track.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse') return;
+    down=true; sx=e.clientX; sl=track.scrollLeft;
+    track.classList.add('drag');
+    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  track.addEventListener('pointermove', function(e){
+    if(!down) return;
+    track.scrollLeft = sl - (e.clientX - sx);
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){
+    track.addEventListener(ev, function(){ if(down){ down=false; track.classList.remove('drag'); sync(); } });
+  });
+  window.addEventListener('resize', sync);
+  sync();
+});
 </script>
 </body>
 </html>

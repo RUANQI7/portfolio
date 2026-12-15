@@ -1,51 +1,44 @@
-# 左文钰 · AI 编导作品集 — 可上传版
+# 左文钰 · AI 编导作品集
 
-这个文件夹里的东西可以放到任何静态网站托管上，不再依赖豆包。图片全部在本地的 `assets/` 里。
+面向「AI 编导实习生（成都）」投递的作品集单页站点。纯静态：`index.html` + `assets/`，不依赖构建工具、不需要服务器。
 
-## 里面有什么
+板块：作品（六件）、案例设计（三组分镜横滑）、IP 设计（造型与意象）、方法、数据、经历、工具、联系方式。
 
+## 一、网页上传（不用命令行，最省事）
+
+1. 登录 GitHub，右上角 **+ → New repository**。
+2. 仓库名填 `portfolio`（英文、数字或连字符），可见性选 **Public**（免费版 Pages 需要公开仓库），不勾 README，点 **Create repository**。
+3. 进入空仓库，点 **uploading an existing file**（或 Add file → Upload files）。
+4. 把本文件夹里的全部内容拖进去：`index.html`、`README.md`、`assets` 整个文件夹。注意保持目录结构，别把图片摊到根目录；`.nojekyll` 是隐藏文件，系统不显示时可跳过。
+5. 底部点 **Commit changes**。
+6. 打开 **Settings → Pages**：Source 选 `Deploy from a branch`，Branch 选 `main`，目录选 `/ (root)`，**Save**。
+7. 等 1–2 分钟，顶部出现站点地址，形如 `https://<你的用户名>.github.io/portfolio/`。
+
+这个地址就是线上作品集，可以直接发给招聘方。
+
+## 二、命令行（装了 git）
+
+```bash
+cd 本文件夹
+git init
+git add .
+git commit -m "portfolio: 左文钰 AI 编导作品集"
+git branch -M main
+git remote add origin https://github.com/<用户名>/<仓库名>.git
+git push -u origin main
 ```
-index.html                      ← 主文件，图片用相对路径引用 assets/
-assets/                         ← 23 张作品图（jpg，共约 4.7 MB）
-左文钰-作品集-单文件版.html      ← 所有图片内嵌成 base64，5 MB 一个文件
-README.md                       ← 本文件
-```
 
-- **要上线**：用 `index.html` + `assets/` 整个文件夹。
-- **要发给别人看**：用 `左文钰-作品集-单文件版.html`，微信/邮件直接发这一个文件，对方双击就能打开，什么都不会缺。
-- 本地双击 `index.html` 也能正常预览（图片是同目录相对路径）。
+推完同样去 Settings → Pages 选 `main` / `root` 保存。
 
-## 上线方式（按推荐顺序）
+## 三、更新内容
 
-### 1. 腾讯云 COS / 阿里云 OSS —— 最稳，国内打开最快
+改完文件后重新上传覆盖即可（Add file → Upload files → 拖入 → Commit），Pages 约 1 分钟自动重新发布。
 
-1. 开通对象存储，新建一个存储桶，读写权限选「公有读私有写」。
-2. 开启「静态网站」功能，默认首页设为 `index.html`。
-3. 把 `index.html` 和 `assets/` 上传到桶根目录（保持目录结构）。
-4. 用桶的访问域名打开即可。
+## 四、说明
 
-> 注意：腾讯云/阿里云的**默认域名**访问 HTML 会被强制下载，必须绑定自己的域名（并完成 ICP 备案，通常 1–2 周，费用几十元/年）才能正常在浏览器里打开。这是国内平台唯一麻烦的地方。
-
-### 2. Vercel / Netlify / Cloudflare Pages —— 免费、免备案，国内速度一般
-
-- 注册后选 "Upload / Deploy from folder"，把整个文件夹拖进去即可，几十秒出链接。
-- 优点：不用域名、不用备案，链接形式像 `xxx.vercel.app`。
-- 缺点：国内部分网络访问偏慢，偶尔需要刷新。
-
-### 3. GitHub Pages —— 免费，适合长期维护
-
-1. 新建仓库，把 `index.html` 和 `assets/` 推上去。
-2. Settings → Pages → Source 选 main 分支根目录。
-3. 链接形如 `https://用户名.github.io/仓库名/`。
-
-## 之后要改内容
-
-- 改文字：直接编辑 `index.html`（搜关键词就能定位）。
-- 换作品图：用同名文件覆盖 `assets/` 里的图即可，页面不用动。
-- 改完如果要用单文件版，重新生成一次 base64 内嵌版本即可（或把这两天更新的 `index.html` 发我，我重新导一份）。
-
-## 投递建议
-
-- 简历里的「作品集网站」填最终域名；如果暂时只有网盘和 PDF，就先不填链接，别放一个对方可能打不开的地址。
-- 有域名之后可以顺手做个二维码，印在 PDF 版作品集的最后一页。
-- 成片走百度网盘（提取码 1010），页面上已经做了按钮和复制提取码。
+- **图片已本地化**：45 张图都在 `assets/` 里，页面用相对路径引用，不依赖外部图床，仓库拷到哪里都能直接打开。
+- **字体**：中文标题与正文通过 `miaoda.feishu.cn` 的字体接口加载，属公开可访问资源；取不到时回退系统字体，排版不会垮。
+- **交互**：三处横向滑轨支持鼠标拖拽、左右箭头、触屏滑动；作品图可点击放大。
+- **成片**：没有内嵌视频，走各作品页的百度网盘链接，提取码统一 1010。
+- 仓库设为 Private 时 Pages 需付费账户才能发布，用 Public 免费。
+- 国内访问 `github.io` 偶尔偏慢，必要时可把同一份文件放对象存储 + 自有域名。
