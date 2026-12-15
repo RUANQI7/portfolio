@@ -1015,6 +1015,27 @@ function onScroll(){
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 
+/* 后台预加载：首屏渲染完成后，按顺序把后面的图提前拉进缓存，滚动到哪都是秒出 */
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var queue = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function(im){
+      return !(im.complete && im.naturalWidth);
+    });
+    var idx = 0, running = 0, MAX = 4;
+    function pump(){
+      while(running < MAX && idx < queue.length){
+        var src = queue[idx++].getAttribute('src');
+        if(!src) continue;
+        running++;
+        var pre = new Image();
+        pre.onload = pre.onerror = function(){ running--; setTimeout(pump, 40); };
+        pre.src = src;
+      }
+    }
+    pump();
+  }, 300);
+});
+
 /* 入场动画 */
 var io = new IntersectionObserver(function(entries){
   entries.forEach(function(e){
