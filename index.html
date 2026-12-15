@@ -345,8 +345,7 @@
   .sb-track:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);}
   .sb-track.drag img{pointer-events:none;}
   .sb-item{flex:0 0 auto;height:clamp(280px,46vh,430px);scroll-snap-align:start;position:relative;}
-  .sb-item img{height:100%;width:auto;max-width:none;display:block;background:transparent;opacity:0;transition:opacity .5s ease;}
-  .sb-item img.loaded{opacity:1;}
+  .sb-item img{height:100%;width:auto;max-width:none;display:block;background:var(--bg-3);}
   .sb-cap{
     position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
     background:linear-gradient(to top,rgba(6,6,7,.92),rgba(6,6,7,.55) 55%,transparent);
@@ -414,7 +413,7 @@
 
 <!-- ===== 首屏 ===== -->
 <header class="hero">
-  <img class="hero-img" src="assets/opt/hero_aigc.webp" alt="AIGC 短片《穹窿秘境·光影威远》静帧：骑龙坳云海日出" decoding="async" fetchpriority="high" width="1800" height="1012">
+  <img class="hero-img" src="assets/opt/hero_aigc.webp" alt="AIGC 短片《穹窿秘境·光影威远》静帧：骑龙坳云海日出" decoding="async" fetchpriority="high">
   <div class="hero-veil"></div>
   <div class="hero-body">
     <div class="wrap">
@@ -482,11 +481,11 @@
     <article class="case rv">
       <div class="case-media">
         <div class="frame main">
-          <img src="assets/opt/aigc_1.webp" alt="《穹窿秘境·光影威远》俩母山云海远眺" decoding="async" loading="lazy" width="1500" height="844">
+          <img src="assets/opt/aigc_1.webp" alt="《穹窿秘境·光影威远》俩母山云海远眺" decoding="async" loading="lazy">
         </div>
         <div class="strip">
-          <div class="frame"><img src="assets/opt/aigc_2.webp" alt="船石湖山湖倒影" decoding="async" loading="lazy" width="1200" height="675"></div>
-          <div class="frame"><img src="assets/opt/aigc_3.webp" alt="威远世界无花果博览园果实特写" decoding="async" loading="lazy" width="1200" height="675"></div>
+          <div class="frame"><img src="assets/opt/aigc_2.webp" alt="船石湖山湖倒影" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/aigc_3.webp" alt="威远世界无花果博览园果实特写" decoding="async" loading="lazy"></div>
         </div>
       </div>
       <div class="case-body">
@@ -512,12 +511,12 @@
     <article class="case flip rv">
       <div class="case-media">
         <div class="frame main">
-          <img src="assets/opt/hs_3.webp" alt="《回首见自己》镜头：学生走进大学校门" decoding="async" loading="lazy" width="1200" height="680">
+          <img src="assets/opt/hs_3.webp" alt="《回首见自己》镜头：学生走进大学校门" decoding="async" loading="lazy">
         </div>
         <div class="strip">
-          <div class="frame"><img src="assets/opt/hs_1.webp" alt="《回首见自己》镜头：路边的标语" decoding="async" loading="lazy" width="1200" height="680">
+          <div class="frame"><img src="assets/opt/hs_1.webp" alt="《回首见自己》镜头：路边的标语" decoding="async" loading="lazy">
           </div>
-          <div class="frame"><img src="assets/opt/hs_2.webp" alt="《回首见自己》镜头：高考考场外" decoding="async" loading="lazy" width="1200" height="680">
+          <div class="frame"><img src="assets/opt/hs_2.webp" alt="《回首见自己》镜头：高考考场外" decoding="async" loading="lazy">
           </div>
         </div>
       </div>
@@ -544,12 +543,12 @@
     <article class="case rv">
       <div class="case-media">
         <div class="frame main">
-          <img src="assets/opt/cy_3.webp" alt="赛博朋克风格实拍合成：科创中心与霓虹描边" decoding="async" loading="lazy" width="1200" height="675">
+          <img src="assets/opt/cy_3.webp" alt="赛博朋克风格实拍合成：科创中心与霓虹描边" decoding="async" loading="lazy">
         </div>
         <div class="strip">
-          <div class="frame"><img src="assets/opt/cy_1.webp" alt="赛博朋克合成：礼堂霓虹" decoding="async" loading="lazy" width="1200" height="675">
+          <div class="frame"><img src="assets/opt/cy_1.webp" alt="赛博朋克合成：礼堂霓虹" decoding="async" loading="lazy">
           </div>
-          <div class="frame"><img src="assets/opt/cy_2.webp" alt="赛博朋克合成：操场光绘粒子" decoding="async" loading="lazy" width="1200" height="675">
+          <div class="frame"><img src="assets/opt/cy_2.webp" alt="赛博朋克合成：操场光绘粒子" decoding="async" loading="lazy">
           </div>
         </div>
       </div>
@@ -576,12 +575,12 @@
     <article class="case flip rv">
       <div class="case-media">
         <div class="frame main">
-          <img src="assets/opt/mg_3.webp" alt="3D 动画短片《蘑菇村》静帧" decoding="async" loading="lazy" width="1200" height="675">
+          <img src="assets/opt/mg_3.webp" alt="3D 动画短片《蘑菇村》静帧" decoding="async" loading="lazy">
         </div>
         <div class="strip-3">
-          <div class="frame"><img src="assets/opt/mg_1.webp" alt="蘑菇村场景：巨型花朵与草地" decoding="async" loading="lazy" width="1200" height="675"></div>
-          <div class="frame"><img src="assets/opt/mg_2.webp" alt="蘑菇村角色与石块" decoding="async" loading="lazy" width="1200" height="675"></div>
-          <div class="frame"><img src="assets/opt/mg_4.webp" alt="蘑菇村场景：树桩餐桌" decoding="async" loading="lazy" width="1200" height="675"></div>
+          <div class="frame"><img src="assets/opt/mg_1.webp" alt="蘑菇村场景：巨型花朵与草地" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/mg_2.webp" alt="蘑菇村角色与石块" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/mg_4.webp" alt="蘑菇村场景：树桩餐桌" decoding="async" loading="lazy"></div>
         </div>
       </div>
       <div class="case-body">
@@ -607,10 +606,10 @@
     <article class="case rv">
       <div class="case-media">
         <div class="grid-4">
-          <div class="frame"><img src="assets/opt/nr_1.webp" alt="《拟人》组图：插座" decoding="async" loading="lazy" width="1100" height="733"></div>
-          <div class="frame"><img src="assets/opt/nr_2.webp" alt="《拟人》组图：门把手" decoding="async" loading="lazy" width="1100" height="733"></div>
-          <div class="frame"><img src="assets/opt/nr_3.webp" alt="《拟人》组图：消防栓" decoding="async" loading="lazy" width="1100" height="733"></div>
-          <div class="frame"><img src="assets/opt/nr_4.webp" alt="《拟人》组图：书架" decoding="async" loading="lazy" width="1100" height="733"></div>
+          <div class="frame"><img src="assets/opt/nr_1.webp" alt="《拟人》组图：插座" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/nr_2.webp" alt="《拟人》组图：门把手" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/nr_3.webp" alt="《拟人》组图：消防栓" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/nr_4.webp" alt="《拟人》组图：书架" decoding="async" loading="lazy"></div>
         </div>
       </div>
       <div class="case-body">
@@ -632,10 +631,10 @@
     <article class="case flip rv">
       <div class="case-media">
         <div class="grid-4">
-          <div class="frame"><img src="assets/opt/gz_2.webp" alt="《古镇遗秋》组图：柿红与瓦檐" decoding="async" loading="lazy" width="1000" height="667"></div>
-          <div class="frame"><img src="assets/opt/gz_3.webp" alt="《古镇遗秋》组图：灯笼长街" decoding="async" loading="lazy" width="1000" height="667"></div>
-          <div class="frame"><img src="assets/opt/gz_4.webp" alt="《古镇遗秋》组图：飞檐瓦当" decoding="async" loading="lazy" width="1000" height="667"></div>
-          <div class="frame"><img src="assets/opt/gz_5.webp" alt="《古镇遗秋》组图：彩绘门头" decoding="async" loading="lazy" width="1000" height="667"></div>
+          <div class="frame"><img src="assets/opt/gz_2.webp" alt="《古镇遗秋》组图：柿红与瓦檐" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/gz_3.webp" alt="《古镇遗秋》组图：灯笼长街" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/gz_4.webp" alt="《古镇遗秋》组图：飞檐瓦当" decoding="async" loading="lazy"></div>
+          <div class="frame"><img src="assets/opt/gz_5.webp" alt="《古镇遗秋》组图：彩绘门头" decoding="async" loading="lazy"></div>
         </div>
       </div>
       <div class="case-body">
@@ -664,19 +663,19 @@
       </div>
       <div class="posters">
         <figure class="poster">
-          <img src="assets/opt/poster_1.webp" alt="中国风海报：李清照《如梦令》" decoding="async" loading="lazy" width="900" height="1273">
+          <img src="assets/opt/poster_1.webp" alt="中国风海报：李清照《如梦令》" decoding="async" loading="lazy">
           <figcaption><b>如梦令</b>李清照 · 藕花深处</figcaption>
         </figure>
         <figure class="poster">
-          <img src="assets/opt/poster_2.webp" alt="中国风海报：陶渊明《桃花源记》" decoding="async" loading="lazy" width="900" height="1273">
+          <img src="assets/opt/poster_2.webp" alt="中国风海报：陶渊明《桃花源记》" decoding="async" loading="lazy">
           <figcaption><b>桃花源记</b>陶渊明 · 豁然开朗</figcaption>
         </figure>
         <figure class="poster">
-          <img src="assets/opt/poster_3.webp" alt="中国风海报：李白《蜀道难》" decoding="async" loading="lazy" width="900" height="1273">
+          <img src="assets/opt/poster_3.webp" alt="中国风海报：李白《蜀道难》" decoding="async" loading="lazy">
           <figcaption><b>蜀道难</b>李白 · 难于上青天</figcaption>
         </figure>
         <figure class="poster">
-          <img src="assets/opt/poster_4.webp" alt="中国风海报：杜甫《春望》" decoding="async" loading="lazy" width="900" height="1273">
+          <img src="assets/opt/poster_4.webp" alt="中国风海报：杜甫《春望》" decoding="async" loading="lazy">
           <figcaption><b>春望</b>杜甫 · 城春草木深</figcaption>
         </figure>
       </div>
@@ -707,12 +706,12 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a1.webp" alt="幼年狮子分镜" decoding="async" loading="eager" width="1100" height="1650"><figcaption class="sb-cap"><b>01 幼年</b>毛色浅、头身比最大</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a2.webp" alt="少年狮子分镜" decoding="async" loading="eager" width="1100" height="1463"><figcaption class="sb-cap"><b>02 少年</b>鬃毛初生，眉头开始皱</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a3.webp" alt="穿越荆棘分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>03 越荆棘</b>刺丛与火星，画面压暗</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a4.webp" alt="爪下火种分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>04 爪下火种</b>近景，光源放在两只前爪之间</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a5.webp" alt="成年狮子分镜" decoding="async" loading="eager" width="1100" height="1467"><figcaption class="sb-cap"><b>05 成年</b>鬃毛全长开，站姿收住</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a6.webp" alt="全景收尾分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>06 全景</b>光带绕场，收尾镜头</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a1.webp" alt="幼年狮子分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>01 幼年</b>毛色浅、头身比最大</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a2.webp" alt="少年狮子分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>02 少年</b>鬃毛初生，眉头开始皱</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a3.webp" alt="穿越荆棘分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>03 越荆棘</b>刺丛与火星，画面压暗</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a4.webp" alt="爪下火种分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>04 爪下火种</b>近景，光源放在两只前爪之间</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a5.webp" alt="成年狮子分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>05 成年</b>鬃毛全长开，站姿收住</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_a6.webp" alt="全景收尾分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>06 全景</b>光带绕场，收尾镜头</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -726,9 +725,9 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b1.webp" alt="山路与云海水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>01 山路</b>盘山路切进云海，定开场地形</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b2.webp" alt="俩母山水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>02 俩母山</b>双峰对峙，岩壁留白</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b3.webp" alt="威远县城夜景水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>03 县城夜色</b>斜拉桥与窗光，定冷暖比例</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_b1.webp" alt="山路与云海水墨概念图" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>01 山路</b>盘山路切进云海，定开场地形</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_b2.webp" alt="俩母山水墨概念图" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>02 俩母山</b>双峰对峙，岩壁留白</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_b3.webp" alt="威远县城夜景水墨概念图" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>03 县城夜色</b>斜拉桥与窗光，定冷暖比例</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -742,8 +741,8 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_c1.webp" alt="冷盘落泪分镜" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>01 冷盘落泪</b>背光剪影，情绪最低点</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_c2.webp" alt="外婆递蛋分镜" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>02 外婆递蛋</b>逆光暖调，同一个盘子接回来</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_c1.webp" alt="冷盘落泪分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>01 冷盘落泪</b>背光剪影，情绪最低点</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/sb_c2.webp" alt="外婆递蛋分镜" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>02 外婆递蛋</b>逆光暖调，同一个盘子接回来</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -773,9 +772,9 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_3.webp" alt="IP 角色半身近景" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>01 半身近景</b>发色过渡与刺绣细节</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_1.webp" alt="IP 角色侧面全身" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>02 侧面全身</b>毛绒斗篷，垂坠感定体积</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_2.webp" alt="IP 角色正面全身" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>03 正面全身</b>星星与爱心贴布，正面识别点</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_3.webp" alt="IP 角色半身近景" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>01 半身近景</b>发色过渡与刺绣细节</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_1.webp" alt="IP 角色侧面全身" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>02 侧面全身</b>毛绒斗篷，垂坠感定体积</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_2.webp" alt="IP 角色正面全身" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>03 正面全身</b>星星与爱心贴布，正面识别点</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -789,11 +788,11 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_4.webp" alt="蝴蝶与花意象" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>04 蝶与花</b>低速快门感，背景拉成光带</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_6.webp" alt="花与蝶特写" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>05 花与翅</b>冷暖对撞，饱和度压在花瓣上</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_5.webp" alt="雪夜白犬" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>06 雪夜白犬</b>逆光过曝，只留轮廓和眼睛</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_7.webp" alt="院子里的水晶星" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>07 水晶星</b>实景里塞一个不可能的东西</figcaption></figure>
-        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_8.webp" alt="院子里长出蘑菇" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>08 蘑菇院子</b>把日常空间拍成童话的后院</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_4.webp" alt="蝴蝶与花意象" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>04 蝶与花</b>低速快门感，背景拉成光带</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_6.webp" alt="花与蝶特写" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>05 花与翅</b>冷暖对撞，饱和度压在花瓣上</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_5.webp" alt="雪夜白犬" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>06 雪夜白犬</b>逆光过曝，只留轮廓和眼睛</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_7.webp" alt="院子里的水晶星" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>07 水晶星</b>实景里塞一个不可能的东西</figcaption></figure>
+        <figure class="sb-item"><img src="assets/opt/ip_8.webp" alt="院子里长出蘑菇" decoding="async" loading="lazy"><figcaption class="sb-cap"><b>08 蘑菇院子</b>把日常空间拍成童话的后院</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -1116,10 +1115,6 @@ document.querySelectorAll('[data-sb]').forEach(function(group){
   });
   window.addEventListener('resize', sync);
   sync();
-});
-document.querySelectorAll('.sb-item img').forEach(function(img){
-  if(img.complete && img.naturalWidth > 0) img.classList.add('loaded');
-  else img.addEventListener('load', function(){ img.classList.add('loaded'); });
 });
 </script>
 </body>
