@@ -345,7 +345,8 @@
   .sb-track:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 72px),rgba(0,0,0,.1) 100%);}
   .sb-track.drag img{pointer-events:none;}
   .sb-item{flex:0 0 auto;height:clamp(280px,46vh,430px);scroll-snap-align:start;position:relative;}
-  .sb-item img{height:100%;width:auto;max-width:none;display:block;background:var(--bg-3);}
+  .sb-item img{height:100%;width:auto;max-width:none;display:block;background:transparent;opacity:0;transition:opacity .5s ease;}
+  .sb-item img.loaded{opacity:1;}
   .sb-cap{
     position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
     background:linear-gradient(to top,rgba(6,6,7,.92),rgba(6,6,7,.55) 55%,transparent);
@@ -706,12 +707,12 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img src="assets/opt/sb_a1.webp" alt="幼年狮子分镜" decoding="async" loading="lazy" width="1100" height="1650"><figcaption class="sb-cap"><b>01 幼年</b>毛色浅、头身比最大</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_a2.webp" alt="少年狮子分镜" decoding="async" loading="lazy" width="1100" height="1463"><figcaption class="sb-cap"><b>02 少年</b>鬃毛初生，眉头开始皱</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_a3.webp" alt="穿越荆棘分镜" decoding="async" loading="lazy" width="1100" height="733"><figcaption class="sb-cap"><b>03 越荆棘</b>刺丛与火星，画面压暗</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_a4.webp" alt="爪下火种分镜" decoding="async" loading="lazy" width="1100" height="733"><figcaption class="sb-cap"><b>04 爪下火种</b>近景，光源放在两只前爪之间</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_a5.webp" alt="成年狮子分镜" decoding="async" loading="lazy" width="1100" height="1467"><figcaption class="sb-cap"><b>05 成年</b>鬃毛全长开，站姿收住</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_a6.webp" alt="全景收尾分镜" decoding="async" loading="lazy" width="1100" height="733"><figcaption class="sb-cap"><b>06 全景</b>光带绕场，收尾镜头</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a1.webp" alt="幼年狮子分镜" decoding="async" loading="eager" width="1100" height="1650"><figcaption class="sb-cap"><b>01 幼年</b>毛色浅、头身比最大</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a2.webp" alt="少年狮子分镜" decoding="async" loading="eager" width="1100" height="1463"><figcaption class="sb-cap"><b>02 少年</b>鬃毛初生，眉头开始皱</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a3.webp" alt="穿越荆棘分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>03 越荆棘</b>刺丛与火星，画面压暗</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a4.webp" alt="爪下火种分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>04 爪下火种</b>近景，光源放在两只前爪之间</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a5.webp" alt="成年狮子分镜" decoding="async" loading="eager" width="1100" height="1467"><figcaption class="sb-cap"><b>05 成年</b>鬃毛全长开，站姿收住</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_a6.webp" alt="全景收尾分镜" decoding="async" loading="eager" width="1100" height="733"><figcaption class="sb-cap"><b>06 全景</b>光带绕场，收尾镜头</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -725,9 +726,9 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img src="assets/opt/sb_b1.webp" alt="山路与云海水墨概念图" decoding="async" loading="lazy" width="1100" height="618"><figcaption class="sb-cap"><b>01 山路</b>盘山路切进云海，定开场地形</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_b2.webp" alt="俩母山水墨概念图" decoding="async" loading="lazy" width="1100" height="618"><figcaption class="sb-cap"><b>02 俩母山</b>双峰对峙，岩壁留白</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_b3.webp" alt="威远县城夜景水墨概念图" decoding="async" loading="lazy" width="1100" height="618"><figcaption class="sb-cap"><b>03 县城夜色</b>斜拉桥与窗光，定冷暖比例</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b1.webp" alt="山路与云海水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>01 山路</b>盘山路切进云海，定开场地形</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b2.webp" alt="俩母山水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>02 俩母山</b>双峰对峙，岩壁留白</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_b3.webp" alt="威远县城夜景水墨概念图" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>03 县城夜色</b>斜拉桥与窗光，定冷暖比例</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -741,8 +742,8 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img src="assets/opt/sb_c1.webp" alt="冷盘落泪分镜" decoding="async" loading="lazy" width="1100" height="618"><figcaption class="sb-cap"><b>01 冷盘落泪</b>背光剪影，情绪最低点</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/sb_c2.webp" alt="外婆递蛋分镜" decoding="async" loading="lazy" width="1100" height="618"><figcaption class="sb-cap"><b>02 外婆递蛋</b>逆光暖调，同一个盘子接回来</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_c1.webp" alt="冷盘落泪分镜" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>01 冷盘落泪</b>背光剪影，情绪最低点</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/sb_c2.webp" alt="外婆递蛋分镜" decoding="async" loading="eager" width="1100" height="618"><figcaption class="sb-cap"><b>02 外婆递蛋</b>逆光暖调，同一个盘子接回来</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -772,9 +773,9 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img src="assets/opt/ip_3.webp" alt="IP 角色半身近景" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>01 半身近景</b>发色过渡与刺绣细节</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_1.webp" alt="IP 角色侧面全身" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>02 侧面全身</b>毛绒斗篷，垂坠感定体积</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_2.webp" alt="IP 角色正面全身" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>03 正面全身</b>星星与爱心贴布，正面识别点</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_3.webp" alt="IP 角色半身近景" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>01 半身近景</b>发色过渡与刺绣细节</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_1.webp" alt="IP 角色侧面全身" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>02 侧面全身</b>毛绒斗篷，垂坠感定体积</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_2.webp" alt="IP 角色正面全身" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>03 正面全身</b>星星与爱心贴布，正面识别点</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -788,11 +789,11 @@
         <div class="sb-ctrl"><button class="sb-btn" data-dir="-1" aria-label="上一帧">←</button><button class="sb-btn" data-dir="1" aria-label="下一帧">→</button></div>
       </div>
       <div class="sb-track">
-        <figure class="sb-item"><img src="assets/opt/ip_4.webp" alt="蝴蝶与花意象" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>04 蝶与花</b>低速快门感，背景拉成光带</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_6.webp" alt="花与蝶特写" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>05 花与翅</b>冷暖对撞，饱和度压在花瓣上</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_5.webp" alt="雪夜白犬" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>06 雪夜白犬</b>逆光过曝，只留轮廓和眼睛</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_7.webp" alt="院子里的水晶星" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>07 水晶星</b>实景里塞一个不可能的东西</figcaption></figure>
-        <figure class="sb-item"><img src="assets/opt/ip_8.webp" alt="院子里长出蘑菇" decoding="async" loading="lazy" width="820" height="820"><figcaption class="sb-cap"><b>08 蘑菇院子</b>把日常空间拍成童话的后院</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_4.webp" alt="蝴蝶与花意象" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>04 蝶与花</b>低速快门感，背景拉成光带</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_6.webp" alt="花与蝶特写" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>05 花与翅</b>冷暖对撞，饱和度压在花瓣上</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_5.webp" alt="雪夜白犬" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>06 雪夜白犬</b>逆光过曝，只留轮廓和眼睛</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_7.webp" alt="院子里的水晶星" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>07 水晶星</b>实景里塞一个不可能的东西</figcaption></figure>
+        <figure class="sb-item"><img onload="this.classList.add('loaded')" src="assets/opt/ip_8.webp" alt="院子里长出蘑菇" decoding="async" loading="eager" width="820" height="820"><figcaption class="sb-cap"><b>08 蘑菇院子</b>把日常空间拍成童话的后院</figcaption></figure>
       </div>
       <div class="sb-bar"><i></i></div>
     </div>
@@ -1115,6 +1116,10 @@ document.querySelectorAll('[data-sb]').forEach(function(group){
   });
   window.addEventListener('resize', sync);
   sync();
+});
+document.querySelectorAll('.sb-item img').forEach(function(img){
+  if(img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+  else img.addEventListener('load', function(){ img.classList.add('loaded'); });
 });
 </script>
 </body>
