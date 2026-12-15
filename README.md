@@ -9,7 +9,7 @@
 1. 登录 GitHub，右上角 **+ → New repository**。
 2. 仓库名填 `portfolio`（英文、数字或连字符），可见性选 **Public**（免费版 Pages 需要公开仓库），不勾 README，点 **Create repository**。
 3. 进入空仓库，点 **uploading an existing file**（或 Add file → Upload files）。
-4. 把本文件夹里的全部内容拖进去：`index.html`、`README.md`、`assets` 整个文件夹。注意保持目录结构，别把图片摊到根目录；`.nojekyll` 是隐藏文件，系统不显示时可跳过。
+4. 把本文件夹里的全部内容拖进去：`index.html`、`README.md`、`assets` 整个文件夹（含 `assets/opt/` 图片）。注意保持目录结构，别把图片摊到根目录；`.nojekyll` 是隐藏文件，系统不显示时可跳过。
 5. 底部点 **Commit changes**。
 6. 打开 **Settings → Pages**：Source 选 `Deploy from a branch`，Branch 选 `main`，目录选 `/ (root)`，**Save**。
 7. 等 1–2 分钟，顶部出现站点地址，形如 `https://<你的用户名>.github.io/portfolio/`。
@@ -36,7 +36,8 @@ git push -u origin main
 
 ## 四、说明
 
-- **图片已本地化**：45 张图都在 `assets/` 里，页面用相对路径引用，不依赖外部图床，仓库拷到哪里都能直接打开。
+- **图片已本地化并压缩**：45 张图都在 `assets/opt/` 里，WebP 格式、合计约 3.5MB（原图 10MB），页面用相对路径引用，不依赖外部图床，仓库拷到哪里都能直接打开。
+- **加载策略**：首屏图预加载，其余图片懒加载（滚到附近才请求），首屏不会一次性拉全部图片。
 - **字体**：中文标题与正文通过 `miaoda.feishu.cn` 的字体接口加载，属公开可访问资源；取不到时回退系统字体，排版不会垮。
 - **交互**：三处横向滑轨支持鼠标拖拽、左右箭头、触屏滑动；作品图可点击放大。
 - **成片**：没有内嵌视频，走各作品页的百度网盘链接，提取码统一 1010。
